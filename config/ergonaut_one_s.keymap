@@ -36,11 +36,11 @@
             bindings = <&kp APOS>, <&kp RETURN>;
         };
 
-        td_tab: td_tab {
+        td_caps: td_caps {
             compatible = "zmk,behavior-tap-dance";
-            label = "TD_TAB";
+            label = "TD_CAPS";
             #binding-cells = <0>;
-            bindings = <&kp A>, <&kp TAB>, <&kp CAPS>;
+            bindings = <&kp A>, <&kp CAPS>;
         };
 
         td_esc: td_esc {
@@ -65,6 +65,15 @@
 
             tapping-term-ms = <180>;
         };
+
+        ht_quote: ht_quote {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HT_QUOTE";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+        };
     };
 
     combos {
@@ -74,6 +83,26 @@
             bindings = <&kp TAB>;
             key-positions = <10 11>;
         };
+
+        Escape {
+            bindings = <&kp ESCAPE>;
+            key-positions = <0 1>;
+        };
+
+        Enter {
+            bindings = <&kp ENTER>;
+            key-positions = <18 19>;
+        };
+
+        Caps {
+            bindings = <&kp CLCK>;
+            key-positions = <20 21>;
+        };
+
+        Back {
+            bindings = <&kp BACKSPACE>;
+            key-positions = <8 9>;
+        };
     };
 
     keymap {
@@ -82,10 +111,10 @@
         default_layer {
             display-name = "MAIN";
             bindings = <
-&td_esc  &kp W       &kp E            &kp R        &kp T        &kp Y            &kp U        &kp I            &kp O                &kp P
-&td_tab  &hm LALT S  &hm LS(LCTRL) D  &hm LSHFT F  &hm LCTRL G  &hm RIGHT_GUI H  &hm LSHFT J  &hm RIGHT_ALT K  &hm RIGHT_CONTROL L  &td_enter
-&kp Z    &kp X       &kp C            &kp V        &kp B        &td_quest        &kp N        &kp M            &kp DOT              &kp FSLH
-                                      &mo 6        &ht_mouse    &lt 1 BACKSPACE  &lt 3 SPACE  &tog 4           &tog 5
+&kp Q  &kp W       &kp E            &kp R        &kp T        &kp Y            &kp U        &kp I            &kp O                &kp P
+&kp A  &hm LALT S  &hm LS(LCTRL) D  &hm LSHFT F  &hm LCTRL G  &hm RIGHT_GUI H  &hm LSHFT J  &hm RIGHT_ALT K  &hm RIGHT_CONTROL L  &ht_quote DOUBLE_QUOTES SINGLE_QUOTE
+&kp Z  &kp X       &kp C            &kp V        &kp B        &td_quest        &kp N        &kp M            &kp DOT              &kp FSLH
+                                    &mo 6        &ht_mouse    &lt 1 BACKSPACE  &lt 3 SPACE  &tog 4           &tog 5
             >;
         };
 
